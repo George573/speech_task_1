@@ -1,0 +1,11 @@
+algorithm_id,name,architecture,is_end_to_end,implementation_level,data_requirements,paper_url
+1,DNN-HMM (TDNN),Нейросеть оценивает состояния HMM,f,4,Сотни часов с выравниванием,https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf
+2,RNN,"Рекуррентные сети (BiRNN, LSTM)",f,2,Сотни и тысячи часов,https://arxiv.org/abs/1303.5778
+3,CTC,Функция потерь для выравнивания без разметки границ,t,2,"Пары «аудио — текст», от сотен часов",https://www.cs.toronto.edu/~graves/icml_2006.pdf
+4,RNN-T,"Transducer: энкодер, предсказатель и объединяющая сеть",t,4,"Тысячи часов, подходит для потоковой работы",https://arxiv.org/abs/1211.3711
+5,Attention Encoder-Decoder,Декодер с вниманием к выходам энкодера,t,3,Тысячи часов размеченных пар,https://arxiv.org/abs/1508.01211
+6,Transformer,Многоголовое самовнимание без рекуррентности,t,3,Большие корпуса,https://arxiv.org/abs/1706.03762
+7,Conformer,Самовнимание и depthwise-свёртка в макарон-блоке,t,4,"Большие корпуса, аугментация SpecAugment",https://arxiv.org/abs/2005.08100
+8,Self-supervised pretraining,Предобучение на неразмеченном звуке,t,5,Десятки тысяч часов без разметки и мало разметки,https://arxiv.org/abs/2006.11477
+9,Причинные расширенные свёртки,Авторегрессионная свёрточная сеть (WaveNet),f,4,Десятки часов записи диктора,https://arxiv.org/abs/1609.03499
+10,VAE + Flow + GAN,"Вариационный вывод, нормализующие потоки, состязательное обучение",t,5,Десятки часов пар «текст — аудио»,https://arxiv.org/abs/2106.06103

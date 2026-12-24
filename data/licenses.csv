@@ -1,0 +1,15 @@
+license_id,name,is_open_source
+1,Proprietary,f
+2,Research prototype,f
+3,Code not released,f
+4,LDC License,f
+5,Apache-2.0,t
+6,MIT,t
+7,MPL-2.0,t
+8,BSD-style,t
+9,CC-BY-4.0,t
+10,CC0-1.0,t
+11,Public Domain,t
+12,Mixed (multiple sources),f
+13,Custom (Golos),f
+14,Custom (Libri-Light),f

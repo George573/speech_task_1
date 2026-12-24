@@ -1,0 +1,138 @@
+algorithm_structural_units|algorithm_id|integer
+algorithm_structural_units|unit_id|integer
+benchmark_results|result_id|integer
+benchmark_results|system_id|integer
+benchmark_results|benchmark_id|integer
+benchmark_results|metric_id|integer
+benchmark_results|value|numeric
+benchmark_results|test_date|date
+benchmark_results|report_url|text
+benchmark_results|model_variant|character varying
+benchmark_results|conditions|character varying
+benchmarks|benchmark_id|integer
+benchmarks|name|character varying
+benchmarks|task_id|integer
+benchmarks|language_id|integer
+benchmarks|dataset_id|integer
+benchmarks|audio_hours|numeric
+benchmarks|year|smallint
+benchmarks|url|text
+benchmarks|description|text
+classical_algorithms|algorithm_id|integer
+classical_algorithms|name|character varying
+classical_algorithms|problem_solved|text
+classical_algorithms|era_from|smallint
+classical_algorithms|era_to|smallint
+classical_algorithms|advantages|text
+classical_algorithms|disadvantages|text
+datasets|dataset_id|integer
+datasets|name|character varying
+datasets|description|text
+datasets|purpose|character varying
+datasets|total_duration_hours|numeric
+datasets|sample_rate_hz|integer
+datasets|language_id|integer
+datasets|license_id|integer
+datasets|download_url|text
+datasets|paper_url|text
+event_researchers|event_id|integer
+event_researchers|researcher_id|integer
+feature_extraction_methods|method_id|integer
+feature_extraction_methods|name|character varying
+feature_extraction_methods|principle|text
+feature_extraction_methods|advantages|text
+feature_extraction_methods|disadvantages|text
+feature_extraction_methods|complexity|character varying
+historical_events|event_id|integer
+historical_events|name|character varying
+historical_events|event_date|date
+historical_events|date_precision|character varying
+historical_events|description|text
+historical_events|source_url|text
+languages|language_id|integer
+languages|code|character varying
+languages|name|character varying
+licenses|license_id|integer
+licenses|name|character varying
+licenses|is_open_source|boolean
+metrics|metric_id|integer
+metrics|name|character varying
+metrics|description|text
+metrics|lower_is_better|boolean
+metrics|unit|character varying
+modern_algorithms|algorithm_id|integer
+modern_algorithms|name|character varying
+modern_algorithms|architecture|text
+modern_algorithms|is_end_to_end|boolean
+modern_algorithms|implementation_level|smallint
+modern_algorithms|data_requirements|text
+modern_algorithms|paper_url|text
+organizations|organization_id|integer
+organizations|name|character varying
+organizations|country|character varying
+researchers|researcher_id|integer
+researchers|first_name|character varying
+researchers|last_name|character varying
+researchers|country|character varying
+researchers|birth_date|date
+researchers|death_date|date
+researchers|biography|text
+speaker_dependency_types|dependency_id|integer
+speaker_dependency_types|name|character varying
+speaker_dependency_types|description|text
+speaker_dependency_types|requires_training|boolean
+speech_types|speech_type_id|integer
+speech_types|name|character varying
+speech_types|description|text
+speech_types|key_problems|text
+structural_units|unit_id|integer
+structural_units|name|character varying
+structural_units|context_dependent|boolean
+structural_units|description|text
+system_classical_algorithms|system_id|integer
+system_classical_algorithms|algorithm_id|integer
+system_events|system_id|integer
+system_events|event_id|integer
+system_feature_extraction|system_id|integer
+system_feature_extraction|method_id|integer
+system_feature_extraction|is_primary|boolean
+system_languages|system_id|integer
+system_languages|language_id|integer
+system_modern_algorithms|system_id|integer
+system_modern_algorithms|algorithm_id|integer
+system_researchers|system_id|integer
+system_researchers|researcher_id|integer
+system_researchers|role|character varying
+system_speaker_dependency|system_id|integer
+system_speaker_dependency|dependency_id|integer
+system_speech_types|system_id|integer
+system_speech_types|speech_type_id|integer
+system_tasks|system_id|integer
+system_tasks|task_id|integer
+system_tasks|is_primary|boolean
+system_training_datasets|system_id|integer
+system_training_datasets|dataset_id|integer
+system_vocabulary_types|system_id|integer
+system_vocabulary_types|vocabulary_type_id|integer
+systems|system_id|integer
+systems|name|character varying
+systems|organization_id|integer
+systems|first_release_year|smallint
+systems|description|text
+systems|source_url|text
+systems|license_id|integer
+systems|vocabulary_openness|character varying
+systems|typical_accuracy|text
+systems|paper_url|text
+systems|github_url|text
+systems|huggingface_url|text
+systems|parameters_count|bigint
+systems|hf_downloads|bigint
+tasks|task_id|integer
+tasks|name|character varying
+tasks|direction|character varying
+tasks|description|text
+vocabulary_types|vocabulary_type_id|integer
+vocabulary_types|name|character varying
+vocabulary_types|min_words|integer
+vocabulary_types|max_words|integer

@@ -1,0 +1,20 @@
+event_id,name,event_date,date_precision,description,source_url
+1,Демонстрация Voder на Всемирной выставке,1939-01-01,year,Первый публичный показ электронного синтеза речи,https://en.wikipedia.org/wiki/Voder
+2,Создание распознавателя цифр Audrey,1952-01-01,year,Первая известная система распознавания произнесённых цифр,https://en.wikipedia.org/wiki/Speech_recognition#History
+3,Показ IBM Shoebox на выставке в Сиэтле,1962-01-01,year,"Публичная демонстрация машины, понимающей 16 слов",https://en.wikipedia.org/wiki/IBM_Shoebox
+4,Динамическое программирование для распознавания слов,1968-01-01,year,Работа Т. К. Винцюка о выравнивании речи по времени,https://en.wikipedia.org/wiki/Dynamic_time_warping
+5,Старт программы DARPA Speech Understanding Research,1971-01-01,year,"Пятилетняя программа распознавания слитной речи, итогом стала в том числе Harpy",https://en.wikipedia.org/wiki/Speech_recognition#History
+6,Первая конференция ICASSP,1976-01-01,year,Главная конференция IEEE по обработке сигналов и речи,"https://en.wikipedia.org/wiki/International_Conference_on_Acoustics,_Speech,_and_Signal_Processing"
+7,Распознаватель цифр NEC,1963-01-01,year,Аппаратный распознаватель цифр К. Нагаты и коллег,https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf
+8,Распознавание на основе линейного предсказания,1975-02-01,month,Статья Ф. Итакуры о мере близости для LPC,https://doi.org/10.1109/TASSP.1975.1162641
+9,Статистический подход к распознаванию речи в IBM,1976-04-01,month,Статья Ф. Елинека в Proceedings of the IEEE,https://doi.org/10.1109/PROC.1976.10159
+10,Алгоритм DTW Сакоэ — Тибы,1978-02-01,month,Оптимизация динамического программирования для распознавания слов,https://doi.org/10.1109/TASSP.1978.1163055
+11,"Мел-кепстральные коэффициенты (Davis, Mermelstein)",1980-01-01,year,"Сравнение признаков, закрепившее MFCC как стандарт",https://en.wikipedia.org/wiki/Mel-frequency_cepstrum
+12,Туториал Рабинера по HMM,1989-02-01,month,"Обзор в Proceedings of the IEEE, сделавший HMM общедоступным инструментом",https://ieeexplore.ieee.org/document/18626
+13,Выход Dragon NaturallySpeaking,1997-01-01,year,Слитная диктовка на обычном ПК,https://en.wikipedia.org/wiki/Dragon_NaturallySpeaking
+14,Публикация CTC,2006-01-01,year,Обучение нейросетей без пофреймовой разметки (ICML 2006),https://www.cs.toronto.edu/~graves/icml_2006.pdf
+15,Переход на DNN-HMM,2012-11-01,month,Совместная статья четырёх лабораторий о DNN в акустическом моделировании,https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf
+16,Публикация WaveNet,2016-09-01,month,Нейросетевая генерация сигнала резко повысила естественность синтеза,https://arxiv.org/abs/1609.03499
+17,Публикация Transformer,2017-06-01,month,Статья «Attention Is All You Need»,https://arxiv.org/abs/1706.03762
+18,Публикация wav2vec 2.0,2020-06-01,month,Самообучение резко снизило потребность в разметке,https://arxiv.org/abs/2006.11477
+19,Выпуск Whisper,2022-09-01,month,Открытая многоязычная модель большого масштаба,https://github.com/openai/whisper

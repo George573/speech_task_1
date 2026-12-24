@@ -1,0 +1,34 @@
+researcher_id,first_name,last_name,country,birth_date,death_date,biography
+1,Homer,Dudley,США,1896-11-14,,"Инженер Bell Labs, создатель вокодера и Voder"
+2,K. H.,Davis,США,,,"Bell Labs, один из авторов распознавателя цифр Audrey"
+3,William C.,Dersch,США,,,"Инженер IBM, разработчик Shoebox"
+4,Kuniichi,Nagata,Япония,,,"NEC, работы по аппаратному распознаванию цифр"
+5,Тарас,Винцюк,СССР / Украина,1939-03-10,2012-05-29,Киевская школа: динамическое программирование для распознавания слов
+6,Fumitada,Itakura,Япония,1940-08-06,,Один из создателей линейного предсказания речи
+7,Hiroaki,Sakoe,Япония,,,"NEC, алгоритм DTW с ограничениями Сакоэ — Тиба"
+8,Raj,Reddy,Индия / США,1937-06-13,,"Пионер распознавания слитной речи, лауреат премии Тьюринга"
+9,Bruce,Lowerre,США,,,Автор системы Harpy
+10,Frederick,Jelinek,Чехия / США,1932-11-18,2010-09-14,Руководил статистическим подходом к ASR в IBM
+11,James K.,Baker,США,,,"Применил HMM в ASR, сооснователь Dragon Systems"
+12,Janet M.,Baker,США,,,Сооснователь Dragon Systems
+13,Paul,Mermelstein,,,,Соавтор работы о мел-кепстральных признаках
+14,Lawrence,Rabiner,США,1943-12-28,,Автор классического обзора HMM для распознавания речи
+15,Dennis H.,Klatt,США,1938-03-31,1988-12-30,"Формантный синтез, основа DECtalk"
+16,Kai-Fu,Lee,Тайвань / США,1961-12-03,,Создал систему Sphinx в CMU
+17,Alan W.,Black,,,,Один из авторов Festival
+18,Paul,Taylor,,,,Один из авторов Festival
+19,Alex,Graves,,,,Автор CTC и RNN-T
+20,Geoffrey,Hinton,Великобритания / Канада,1947-12-06,,Глубокое обучение; DNN для акустического моделирования
+21,Daniel,Povey,Великобритания,,,Основной автор Kaldi
+22,Awni,Hannun,,,,Первый автор Deep Speech
+23,Andrew,Ng,США,1976-04-18,,Соавтор Deep Speech
+24,Aäron,van den Oord,,,,Первый автор WaveNet
+25,Yuxuan,Wang,,,,Автор Tacotron
+26,Jonathan,Shen,,,,Первый автор Tacotron 2
+27,Shinji,Watanabe,,,,Руководитель ESPnet
+28,Николай,Шмырёв,Россия,,,Основной разработчик Vosk
+29,Alexei,Baevski,,,,Первый автор wav2vec 2.0
+30,Anmol,Gulati,,,,Первый автор Conformer
+31,Yi,Ren,,,,Первый автор FastSpeech 2
+32,Jaehyeon,Kim,,,,Первый автор VITS
+33,Alec,Radford,,,,Первый автор статьи о Whisper

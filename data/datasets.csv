@@ -1,0 +1,14 @@
+dataset_id,name,description,purpose,total_duration_hours,sample_rate_hz,language_id,license_id,download_url,paper_url
+1,LibriSpeech,Читаемая речь из аудиокниг LibriVox,Training,1000.0,16000,1,9,https://www.openslr.org/12,
+2,Libri-Light,Крупный неразмеченный корпус аудиокниг,Training,60000.0,16000,1,14,https://github.com/facebookresearch/libri-light,https://arxiv.org/abs/1912.07875
+3,LJ Speech,13 100 фраз одной дикторки для синтеза речи,Training,24.0,22050,1,11,https://keithito.com/LJ-Speech-Dataset/,
+4,Switchboard-1,Телефонные разговоры,Training,260.0,8000,1,4,https://catalog.ldc.upenn.edu/LDC97S62,
+5,2000 HUB5 English,Оценочный набор телефонных разговоров Hub5'00,Evaluation,,8000,1,4,https://catalog.ldc.upenn.edu/LDC2002S09,
+6,Fisher,"Телефонные разговоры, около 2000 часов в двух частях (LDC2004S13 и LDC2005S13)",Training,2000.0,8000,1,4,https://catalog.ldc.upenn.edu/LDC2004S13,
+7,Granary (английская часть),Сводный корпус NVIDIA: размеченная и псевдоразмеченная речь,Training,120000.0,16000,1,12,https://huggingface.co/datasets/nvidia/Granary,https://arxiv.org/abs/2505.13404
+8,TIMIT,Фонетически размеченный корпус,Benchmark,5.4,16000,1,4,https://catalog.ldc.upenn.edu/LDC93S1,
+9,Golos,Русскоязычный корпус команд и запросов (Сбер),Training,1240.0,16000,2,13,https://www.openslr.org/114/,https://arxiv.org/abs/2106.10161
+10,VCTK,Многодикторный английский корпус,Training,44.0,48000,1,9,https://datashare.ed.ac.uk/handle/10283/3443,
+11,Common Voice,Краудсорсинговый корпус Mozilla,Training,,48000,5,10,https://commonvoice.mozilla.org,https://arxiv.org/abs/1912.06670
+12,Google North American English TTS,Внутренний корпус одной дикторки (24.6 ч),Training,24.6,,1,1,,
+13,WebSpeech (Whisper),Внутренний корпус OpenAI из веб-аудио,Training,680000.0,16000,5,1,,https://arxiv.org/abs/2212.04356

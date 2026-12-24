@@ -1,0 +1,11 @@
+# docker compose up -d  →  postgresql://postgres:postgres@localhost:5433/speech
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_PASSWORD: postgres   # только для локального учебного запуска
+      POSTGRES_DB: speech
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro,Z
+      - ./sql/02_data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro,Z
