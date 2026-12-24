@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 5zZI8tdcpmwN295scKtjNL46mrMrv6nmvysaoH97IEx8342EYLKN74VKzGfaQfb
+\restrict 4agHSMZwub7ODa4jzUT7ZRIbvJjHDleZ0gVVv7Hau4eAn1cdMP7EAnRnkc30Zj0
 
 -- Dumped from database version 17.11 (Debian 17.11-1.pgdg12+2)
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg12+2)
@@ -358,6 +358,16 @@ CREATE SEQUENCE public.metrics_metric_id_seq
 --
 
 ALTER SEQUENCE public.metrics_metric_id_seq OWNED BY public.metrics.metric_id;
+
+
+--
+-- Name: modern_algorithm_structural_units; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.modern_algorithm_structural_units (
+    algorithm_id integer NOT NULL,
+    unit_id integer NOT NULL
+);
 
 
 --
@@ -958,6 +968,9 @@ COPY public.benchmark_results (result_id, system_id, benchmark_id, metric_id, va
 15	14	5	3	4.530	2017-12-01	https://arxiv.org/abs/1712.05884	Tacotron 2 + WaveNet	естественная речь: 4.58
 16	19	4	3	3.830	2020-06-01	https://arxiv.org/abs/2006.04558	Mel + Parallel WaveGAN	естественная речь: 4.30
 17	20	4	3	4.430	2021-06-01	https://arxiv.org/abs/2106.06103	VITS	естественная речь: 4.46
+18	17	6	4	4.750	2021-05-01	https://arxiv.org/abs/2105.01051	Large LV-60k	распознавание фонем, замороженный энкодер
+19	17	6	6	87.110	2021-05-01	https://arxiv.org/abs/2105.01051	Large LV-60k	извлечение слотов, замороженный энкодер
+20	17	7	5	5.650	2021-05-01	https://arxiv.org/abs/2105.01051	Large LV-60k	верификация диктора, замороженный энкодер
 \.
 
 
@@ -969,10 +982,10 @@ COPY public.benchmarks (benchmark_id, name, task_id, language_id, dataset_id, au
 1	LibriSpeech test-clean	2	1	1	5.4	2015	https://www.openslr.org/12	Чистая читаемая речь
 2	Switchboard Hub5'00 (full)	2	1	5	\N	2000	https://catalog.ldc.upenn.edu/LDC2002S09	Телефонные разговоры, самый трудный из английских наборов здесь
 3	Golos Crowd test	2	2	9	\N	2021	https://github.com/sberdevices/golos	Русские краудсорсинговые записи
-4	LJ Speech (MOS)	6	1	3	\N	2017	https://keithito.com/LJ-Speech-Dataset/	Субъективная оценка; протоколы разных статей различаются
-5	Google NA English (MOS)	6	1	12	\N	2016	\N	Закрытый внутренний тест Google
+4	LJ Speech (MOS)	7	1	3	\N	2017	https://keithito.com/LJ-Speech-Dataset/	Субъективная оценка; протоколы разных статей различаются
+5	Google NA English (MOS)	7	1	12	\N	2016	\N	Закрытый внутренний тест Google
 6	SUPERB	2	1	\N	\N	2021	https://superbbenchmark.github.io/	Набор задач для самообучаемых представлений
-7	VoxCeleb	7	1	\N	\N	2017	https://www.robots.ox.ac.uk/~vgg/data/voxceleb/	Речь знаменитостей из видео; справочная запись, результатов в базе нет
+7	VoxCeleb	8	1	\N	\N	2017	https://www.robots.ox.ac.uk/~vgg/data/voxceleb/	Речь знаменитостей из видео; проверка личности по голосу
 \.
 
 
@@ -998,19 +1011,19 @@ COPY public.classical_algorithms (algorithm_id, name, problem_solved, era_from, 
 --
 
 COPY public.datasets (dataset_id, name, description, purpose, total_duration_hours, sample_rate_hz, language_id, license_id, download_url, paper_url) FROM stdin;
-1	LibriSpeech	Читаемая речь из аудиокниг LibriVox	Training	1000.0	16000	1	9	https://www.openslr.org/12	\N
-2	Libri-Light	Крупный неразмеченный корпус аудиокниг	Training	60000.0	16000	1	14	https://github.com/facebookresearch/libri-light	https://arxiv.org/abs/1912.07875
-3	LJ Speech	13 100 фраз одной дикторки для синтеза речи	Training	24.0	22050	1	11	https://keithito.com/LJ-Speech-Dataset/	\N
+1	LibriSpeech	Читаемая речь из аудиокниг LibriVox	Training	1000.0	16000	1	10	https://www.openslr.org/12	\N
+2	Libri-Light	Крупный неразмеченный корпус аудиокниг	Training	60000.0	16000	1	15	https://github.com/facebookresearch/libri-light	https://arxiv.org/abs/1912.07875
+3	LJ Speech	13 100 фраз одной дикторки для синтеза речи	Training	24.0	22050	1	12	https://keithito.com/LJ-Speech-Dataset/	\N
 4	Switchboard-1	Телефонные разговоры	Training	260.0	8000	1	4	https://catalog.ldc.upenn.edu/LDC97S62	\N
 5	2000 HUB5 English	Оценочный набор телефонных разговоров Hub5'00	Evaluation	\N	8000	1	4	https://catalog.ldc.upenn.edu/LDC2002S09	\N
 6	Fisher	Телефонные разговоры, около 2000 часов в двух частях (LDC2004S13 и LDC2005S13)	Training	2000.0	8000	1	4	https://catalog.ldc.upenn.edu/LDC2004S13	\N
-7	Granary (английская часть)	Сводный корпус NVIDIA: размеченная и псевдоразмеченная речь	Training	120000.0	16000	1	12	https://huggingface.co/datasets/nvidia/Granary	https://arxiv.org/abs/2505.13404
+7	Granary (английская часть)	Сводный корпус NVIDIA: размеченная и псевдоразмеченная речь	Training	120000.0	16000	1	13	https://huggingface.co/datasets/nvidia/Granary	https://arxiv.org/abs/2505.13404
 8	TIMIT	Фонетически размеченный корпус	Benchmark	5.4	16000	1	4	https://catalog.ldc.upenn.edu/LDC93S1	\N
-9	Golos	Русскоязычный корпус команд и запросов (Сбер)	Training	1240.0	16000	2	13	https://www.openslr.org/114/	https://arxiv.org/abs/2106.10161
-10	VCTK	Многодикторный английский корпус	Training	44.0	48000	1	9	https://datashare.ed.ac.uk/handle/10283/3443	\N
-11	Common Voice	Краудсорсинговый корпус Mozilla	Training	\N	48000	5	10	https://commonvoice.mozilla.org	https://arxiv.org/abs/1912.06670
+9	Golos	Русскоязычный корпус команд и запросов (Сбер)	Training	1240.0	16000	2	14	https://www.openslr.org/114/	https://arxiv.org/abs/2106.10161
+10	VCTK	Многодикторный английский корпус	Training	44.0	48000	1	10	https://datashare.ed.ac.uk/handle/10283/3443	\N
+11	Common Voice	Краудсорсинговый корпус Mozilla	Training	\N	48000	4	11	https://commonvoice.mozilla.org	https://arxiv.org/abs/1912.06670
 12	Google North American English TTS	Внутренний корпус одной дикторки (24.6 ч)	Training	24.6	\N	1	1	\N	\N
-13	WebSpeech (Whisper)	Внутренний корпус OpenAI из веб-аудио	Training	680000.0	16000	5	1	\N	https://arxiv.org/abs/2212.04356
+13	WebSpeech (Whisper)	Внутренний корпус OpenAI из веб-аудио	Training	680000.0	16000	4	1	\N	https://arxiv.org/abs/2212.04356
 \.
 
 
@@ -1049,8 +1062,9 @@ COPY public.feature_extraction_methods (method_id, name, principle, advantages, 
 4	MFCC	Мел-фильтробанк, логарифм и дискретное косинусное преобразование	Компактны и слабо коррелированы, удобны для GMM	Чувствительны к шуму, теряют часть информации	O(N log N + M·K) на кадр
 5	LPC	Линейное предсказание: огибающая спектра как all-pole фильтр	Компактная модель речевого тракта	Плохо описывает носовые и шумные звуки	O(N·p + p²) на кадр
 6	Анализ формант	Отслеживание резонансных частот аналоговыми фильтрами	Физически интерпретируем	Ненадёжен для согласных и разных дикторов	O(N) на кадр
-7	Wavelet	Разложение по масштабируемым локализованным функциям	Разное разрешение на разных частотах; хорош для взрывных звуков	Выбор базиса; мало распространён в ASR	O(N) для дискретного преобразования
-8	Сырой сигнал	Свёрточные слои выучивают признаки прямо из отсчётов	Нет ручного конструирования признаков	Требует много данных и вычислений	Зависит от размера сети
+7	Полосовые фильтры	Сравнение энергии сигнала в нескольких частотных полосах	Реализуется простой аналоговой схемой	Очень грубое описание спектра	O(N) на полосу
+8	Wavelet	Разложение по масштабируемым локализованным функциям	Разное разрешение на разных частотах; хорош для взрывных звуков	Выбор базиса; мало распространён в ASR	O(N) для дискретного преобразования
+9	Сырой сигнал	Свёрточные слои выучивают признаки прямо из отсчётов	Нет ручного конструирования признаков	Требует много данных и вычислений	Зависит от размера сети
 \.
 
 
@@ -1062,7 +1076,7 @@ COPY public.historical_events (event_id, name, event_date, date_precision, descr
 1	Демонстрация Voder на Всемирной выставке	1939-01-01	year	Первый публичный показ электронного синтеза речи	https://en.wikipedia.org/wiki/Voder
 2	Создание распознавателя цифр Audrey	1952-01-01	year	Первая известная система распознавания произнесённых цифр	https://en.wikipedia.org/wiki/Speech_recognition#History
 3	Показ IBM Shoebox на выставке в Сиэтле	1962-01-01	year	Публичная демонстрация машины, понимающей 16 слов	https://en.wikipedia.org/wiki/IBM_Shoebox
-4	Динамическое программирование для распознавания слов	1968-01-01	year	Работа Т. К. Винцюка о выравнивании речи по времени	https://en.wikipedia.org/wiki/Dynamic_time_warping
+4	Динамическое программирование для распознавания слов	1968-01-01	year	Работа Т. К. Винцюка о выравнивании речи по времени	https://doi.org/10.1007/BF01074755
 5	Старт программы DARPA Speech Understanding Research	1971-01-01	year	Пятилетняя программа распознавания слитной речи, итогом стала в том числе Harpy	https://en.wikipedia.org/wiki/Speech_recognition#History
 6	Первая конференция ICASSP	1976-01-01	year	Главная конференция IEEE по обработке сигналов и речи	https://en.wikipedia.org/wiki/International_Conference_on_Acoustics,_Speech,_and_Signal_Processing
 7	Распознаватель цифр NEC	1963-01-01	year	Аппаратный распознаватель цифр К. Нагаты и коллег	https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf
@@ -1089,8 +1103,7 @@ COPY public.languages (language_id, code, name) FROM stdin;
 1	en	Английский
 2	ru	Русский
 3	zh	Китайский
-4	ja	Японский
-5	multi	Многоязычный
+4	multi	Многоязычный
 \.
 
 
@@ -1107,12 +1120,13 @@ COPY public.licenses (license_id, name, is_open_source) FROM stdin;
 6	MIT	t
 7	MPL-2.0	t
 8	BSD-style	t
-9	CC-BY-4.0	t
-10	CC0-1.0	t
-11	Public Domain	t
-12	Mixed (multiple sources)	f
-13	Custom (Golos)	f
-14	Custom (Libri-Light)	f
+9	MIT-style (Festival)	t
+10	CC-BY-4.0	t
+11	CC0-1.0	t
+12	Public Domain	t
+13	Mixed (multiple sources)	f
+14	Custom (Golos)	f
+15	Custom (Libri-Light)	f
 \.
 
 
@@ -1126,8 +1140,25 @@ COPY public.metrics (metric_id, name, description, lower_is_better, unit) FROM s
 3	MOS	Средняя субъективная оценка качества речи по шкале 1–5	f	балл
 4	PER	Доля ошибок по фонемам	t	%
 5	EER	Равная вероятность ложного допуска и отказа	t	%
-6	F1	Гармоническое среднее точности и полноты	f	доля
+6	F1	Гармоническое среднее точности и полноты	f	%
 7	RTF	Время обработки к длительности звука	t	отн.
+\.
+
+
+--
+-- Data for Name: modern_algorithm_structural_units; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.modern_algorithm_structural_units (algorithm_id, unit_id) FROM stdin;
+1	6
+3	5
+3	1
+3	7
+4	5
+4	7
+5	5
+5	7
+9	8
 \.
 
 
@@ -1194,7 +1225,7 @@ COPY public.researchers (researcher_id, first_name, last_name, country, birth_da
 11	James K.	Baker	США	\N	\N	Применил HMM в ASR, сооснователь Dragon Systems
 12	Janet M.	Baker	США	\N	\N	Сооснователь Dragon Systems
 13	Paul	Mermelstein	\N	\N	\N	Соавтор работы о мел-кепстральных признаках
-14	Lawrence	Rabiner	США	1943-12-28	\N	Автор классического обзора HMM для распознавания речи
+14	Lawrence	Rabiner	США	1943-09-28	\N	Автор классического обзора HMM для распознавания речи
 15	Dennis H.	Klatt	США	1938-03-31	1988-12-30	Формантный синтез, основа DECtalk
 16	Kai-Fu	Lee	Тайвань / США	1961-12-03	\N	Создал систему Sphinx в CMU
 17	Alan W.	Black	\N	\N	\N	Один из авторов Festival
@@ -1250,6 +1281,8 @@ COPY public.structural_units (unit_id, name, context_dependent, description) FRO
 4	слово	f	Целое слово как единица распознавания
 5	графема	f	Буква или знак письменности
 6	сенон	t	Связанное состояние контекстно-зависимой HMM
+7	подслово (BPE)	f	Часто встречающийся фрагмент слова из обученного словаря
+8	отсчёт сигнала	f	Отдельное значение звуковой волны
 \.
 
 
@@ -1292,7 +1325,6 @@ COPY public.system_events (system_id, event_id) FROM stdin;
 2	2
 3	3
 4	5
-6	12
 8	13
 9	15
 10	14
@@ -1313,7 +1345,7 @@ COPY public.system_events (system_id, event_id) FROM stdin;
 
 COPY public.system_feature_extraction (system_id, method_id, is_primary) FROM stdin;
 2	6	t
-3	6	t
+3	7	t
 4	5	t
 6	5	t
 6	4	f
@@ -1323,13 +1355,13 @@ COPY public.system_feature_extraction (system_id, method_id, is_primary) FROM st
 9	3	f
 10	2	t
 10	1	f
-11	8	t
+11	9	t
 12	4	t
 14	3	t
 15	3	t
-15	8	f
+15	9	f
 16	4	t
-17	8	t
+17	9	t
 18	3	t
 19	3	t
 20	2	t
@@ -1351,7 +1383,7 @@ COPY public.system_languages (system_id, language_id) FROM stdin;
 6	1
 7	1
 8	1
-9	5
+9	4
 10	1
 11	1
 11	3
@@ -1359,15 +1391,15 @@ COPY public.system_languages (system_id, language_id) FROM stdin;
 12	3
 13	2
 14	1
-15	5
-16	5
+15	4
+16	4
 16	2
 16	1
 17	1
 18	1
 19	1
 20	1
-21	5
+21	4
 21	1
 21	2
 22	1
@@ -1449,7 +1481,6 @@ COPY public.system_researchers (system_id, researcher_id, role) FROM stdin;
 
 COPY public.system_speaker_dependency (system_id, dependency_id) FROM stdin;
 2	1
-3	1
 4	3
 6	2
 8	3
@@ -1507,28 +1538,28 @@ COPY public.system_tasks (system_id, task_id, is_primary) FROM stdin;
 2	1	t
 3	1	t
 4	2	t
-5	6	t
+5	7	t
 6	2	t
-7	6	t
+7	7	t
 8	3	t
 9	2	t
 9	1	f
 10	2	t
-11	8	t
-11	6	f
+11	9	t
+11	7	f
 12	2	t
 13	4	t
-13	6	f
+13	7	f
 13	2	f
-14	6	t
+14	7	t
 15	2	t
-15	6	f
+15	7	f
 16	2	t
 16	1	f
 17	2	t
 18	2	t
-19	6	t
-20	6	t
+19	7	t
+20	7	t
 21	2	t
 21	5	f
 22	2	t
@@ -1602,12 +1633,12 @@ COPY public.system_vocabulary_types (system_id, vocabulary_type_id) FROM stdin;
 
 COPY public.systems (system_id, name, organization_id, first_release_year, description, source_url, license_id, vocabulary_openness, typical_accuracy, paper_url, github_url, huggingface_url, parameters_count, hf_downloads) FROM stdin;
 1	Voder	1	1939	Первый электронный синтезатор речи; звуками управлял оператор с клавиатуры и педалей	https://en.wikipedia.org/wiki/Voder	2	открытый	\N	\N	\N	\N	\N	\N
-2	Audrey	1	1952	Аналоговый распознаватель цифр от 0 до 9, настраиваемый на конкретного диктора	https://en.wikipedia.org/wiki/Speech_recognition#History	2	закрытый	высокая на цифрах своего диктора	\N	\N	\N	\N	\N
+2	Audrey	1	1952	Аналоговый распознаватель цифр от 0 до 9, настраиваемый на конкретного диктора	https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf	2	закрытый	высокая на цифрах своего диктора	\N	\N	\N	\N	\N
 3	IBM Shoebox	2	1961	Распознавал 16 слов: цифры и арифметические команды	https://en.wikipedia.org/wiki/IBM_Shoebox	2	закрытый	\N	\N	\N	\N	\N	\N
 4	Harpy	3	1976	Система программы DARPA SUR: слитная речь, словарь 1011 слов, поиск по графу	https://en.wikipedia.org/wiki/Speech_recognition#History	2	закрытый	\N	\N	\N	\N	\N	\N
 5	DECtalk	5	1984	Коммерческий формантный синтезатор на основе работ Д. Клатта	https://en.wikipedia.org/wiki/DECtalk	1	открытый	разборчивая, но роботизированная речь	\N	\N	\N	\N	\N
 6	CMU Sphinx	3	1988	Дикторонезависимое распознавание слитной речи на HMM	https://en.wikipedia.org/wiki/CMU_Sphinx	8	открытый	\N	\N	https://github.com/cmusphinx	\N	\N	\N
-7	Festival	6	1996	Открытый фреймворк синтеза речи, конкатенативный подход	https://en.wikipedia.org/wiki/Festival_Speech_Synthesis_System	8	открытый	\N	\N	https://github.com/festvox/festival	\N	\N	\N
+7	Festival	6	1996	Открытый фреймворк синтеза речи, конкатенативный подход	https://en.wikipedia.org/wiki/Festival_Speech_Synthesis_System	9	открытый	\N	\N	https://github.com/festvox/festival	\N	\N	\N
 8	Dragon NaturallySpeaking	4	1997	Первый массовый продукт слитной диктовки для ПК	https://en.wikipedia.org/wiki/Dragon_NaturallySpeaking	1	открытый	растёт после адаптации к диктору	\N	\N	\N	\N	\N
 9	Kaldi	7	2011	Инструментарий ASR: GMM-HMM и DNN-HMM, декодирование на WFST	https://kaldi-asr.org/doc/about.html	5	открытый	WER около 4 % на чистой читаемой речи	\N	https://github.com/kaldi-asr/kaldi	\N	\N	\N
 10	Deep Speech (Baidu)	8	2014	End-to-end ASR: рекуррентная сеть с CTC поверх спектрограмм	https://arxiv.org/abs/1412.5567	3	открытый	WER 16 % на телефонных разговорах	https://arxiv.org/abs/1412.5567	\N	\N	\N	\N
@@ -1617,12 +1648,12 @@ COPY public.systems (system_id, name, organization_id, first_release_year, descr
 14	Tacotron 2	10	2017	Seq2seq с вниманием: текст в мел-спектрограмму, затем вокодер WaveNet	https://arxiv.org/abs/1712.05884	3	открытый	MOS около 4.5	https://arxiv.org/abs/1712.05884	\N	\N	\N	\N
 15	ESPnet	14	2018	Открытый end-to-end инструментарий ASR и TTS	https://arxiv.org/abs/1804.00015	5	открытый	WER около 2 % на чистой читаемой речи	https://arxiv.org/abs/1804.00015	https://github.com/espnet/espnet	\N	\N	\N
 16	Vosk	16	2019	Офлайн-распознавание на базе Kaldi, в том числе для русского языка	https://alphacephei.com/vosk/models	5	открытый	WER от 4 до 36 % в зависимости от условий (русская модель)	\N	https://github.com/alphacep/vosk-api	\N	\N	\N
-17	wav2vec 2.0	12	2020	Самообучение на неразмеченном звуке с последующим дообучением на CTC	https://arxiv.org/abs/2006.11477	5	открытый	WER около 2 % на чистой читаемой речи	https://arxiv.org/abs/2006.11477	https://github.com/facebookresearch/fairseq	https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self	\N	244504
+17	wav2vec 2.0	12	2020	Самообучение на неразмеченном звуке с последующим дообучением на CTC	https://arxiv.org/abs/2006.11477	5	открытый	WER около 2 % на чистой читаемой речи	https://arxiv.org/abs/2006.11477	https://github.com/facebookresearch/fairseq	https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self	317380000	244504
 18	Conformer	10	2020	Энкодер, объединяющий свёртки и самовнимание	https://arxiv.org/abs/2005.08100	3	открытый	WER около 2 % на чистой читаемой речи	https://arxiv.org/abs/2005.08100	\N	\N	\N	\N
 19	FastSpeech 2	18	2020	Неавторегрессионный параллельный синтез мел-спектрограмм	https://arxiv.org/abs/2006.04558	3	открытый	MOS около 3.8 на LJ Speech	https://arxiv.org/abs/2006.04558	\N	\N	\N	\N
 20	VITS	19	2021	Сквозной синтез из текста в волновую форму: VAE, потоки и GAN	https://arxiv.org/abs/2106.06103	6	открытый	MOS около 4.4 на LJ Speech	https://arxiv.org/abs/2106.06103	https://github.com/jaywalnut310/vits	https://huggingface.co/kakao-enterprise/vits-ljs	36311472	677
 21	Whisper	13	2022	Многоязычный Transformer, обученный на 680 тыс. часов слабо размеченного звука	https://github.com/openai/whisper	6	открытый	WER 2.5 % на LibriSpeech test-clean (large-v2)	https://arxiv.org/abs/2212.04356	https://github.com/openai/whisper	https://huggingface.co/openai/whisper-large-v2	1543304960	78480
-22	Parakeet TDT 0.6B v2	15	2025	Быстрая англоязычная модель FastConformer с декодером TDT	https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2	9	открытый	WER около 1.7 % на LibriSpeech test-clean	\N	https://github.com/NVIDIA/NeMo	https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2	600000000	119861
+22	Parakeet TDT 0.6B v2	15	2025	Быстрая англоязычная модель FastConformer с декодером TDT	https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2	10	открытый	WER около 1.7 % на LibriSpeech test-clean	\N	https://github.com/NVIDIA/NeMo	https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2	600000000	119861
 \.
 
 
@@ -1636,9 +1667,10 @@ COPY public.tasks (task_id, name, direction, description) FROM stdin;
 3	Диктовка	ASR	Ввод текста голосом на персональном компьютере
 4	Голосовой ассистент	ASR	Диалоговое управление сервисами голосом
 5	Перевод речи	ASR	Перевод речи на другой язык в текстовом виде
-6	Синтез речи по тексту	TTS	Преобразование текста в звучащую речь
-7	Верификация диктора	Audio	Проверка личности по голосу
-8	Генерация волновой формы	TTS	Вокодер: восстановление сигнала по признакам
+6	Синтез речи с ручным управлением	TTS	Звуками управляет оператор, текста на входе нет
+7	Синтез речи по тексту	TTS	Преобразование текста в звучащую речь
+8	Верификация диктора	Audio	Проверка личности по голосу
+9	Генерация волновой формы	TTS	Вокодер: восстановление сигнала по признакам
 \.
 
 
@@ -1659,7 +1691,7 @@ COPY public.vocabulary_types (vocabulary_type_id, name, min_words, max_words) FR
 -- Name: benchmark_results_result_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.benchmark_results_result_id_seq', 17, true);
+SELECT pg_catalog.setval('public.benchmark_results_result_id_seq', 20, true);
 
 
 --
@@ -1687,7 +1719,7 @@ SELECT pg_catalog.setval('public.datasets_dataset_id_seq', 13, true);
 -- Name: feature_extraction_methods_method_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.feature_extraction_methods_method_id_seq', 8, true);
+SELECT pg_catalog.setval('public.feature_extraction_methods_method_id_seq', 9, true);
 
 
 --
@@ -1701,14 +1733,14 @@ SELECT pg_catalog.setval('public.historical_events_event_id_seq', 19, true);
 -- Name: languages_language_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.languages_language_id_seq', 5, true);
+SELECT pg_catalog.setval('public.languages_language_id_seq', 4, true);
 
 
 --
 -- Name: licenses_license_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.licenses_license_id_seq', 14, true);
+SELECT pg_catalog.setval('public.licenses_license_id_seq', 15, true);
 
 
 --
@@ -1757,7 +1789,7 @@ SELECT pg_catalog.setval('public.speech_types_speech_type_id_seq', 3, true);
 -- Name: structural_units_unit_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.structural_units_unit_id_seq', 6, true);
+SELECT pg_catalog.setval('public.structural_units_unit_id_seq', 8, true);
 
 
 --
@@ -1771,7 +1803,7 @@ SELECT pg_catalog.setval('public.systems_system_id_seq', 22, true);
 -- Name: tasks_task_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.tasks_task_id_seq', 8, true);
+SELECT pg_catalog.setval('public.tasks_task_id_seq', 9, true);
 
 
 --
@@ -1939,6 +1971,14 @@ ALTER TABLE ONLY public.metrics
 
 ALTER TABLE ONLY public.metrics
     ADD CONSTRAINT metrics_pkey PRIMARY KEY (metric_id);
+
+
+--
+-- Name: modern_algorithm_structural_units modern_algorithm_structural_units_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.modern_algorithm_structural_units
+    ADD CONSTRAINT modern_algorithm_structural_units_pkey PRIMARY KEY (algorithm_id, unit_id);
 
 
 --
@@ -2181,6 +2221,20 @@ CREATE INDEX benchmark_results_benchmark_id_metric_id_value_idx ON public.benchm
 
 
 --
+-- Name: system_feature_extraction_system_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX system_feature_extraction_system_id_idx ON public.system_feature_extraction USING btree (system_id) WHERE is_primary;
+
+
+--
+-- Name: system_tasks_system_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX system_tasks_system_id_idx ON public.system_tasks USING btree (system_id) WHERE is_primary;
+
+
+--
 -- Name: systems_first_release_year_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2281,6 +2335,22 @@ ALTER TABLE ONLY public.event_researchers
 
 ALTER TABLE ONLY public.event_researchers
     ADD CONSTRAINT event_researchers_researcher_id_fkey FOREIGN KEY (researcher_id) REFERENCES public.researchers(researcher_id);
+
+
+--
+-- Name: modern_algorithm_structural_units modern_algorithm_structural_units_algorithm_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.modern_algorithm_structural_units
+    ADD CONSTRAINT modern_algorithm_structural_units_algorithm_id_fkey FOREIGN KEY (algorithm_id) REFERENCES public.modern_algorithms(algorithm_id) ON DELETE CASCADE;
+
+
+--
+-- Name: modern_algorithm_structural_units modern_algorithm_structural_units_unit_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.modern_algorithm_structural_units
+    ADD CONSTRAINT modern_algorithm_structural_units_unit_id_fkey FOREIGN KEY (unit_id) REFERENCES public.structural_units(unit_id);
 
 
 --
@@ -2479,5 +2549,5 @@ ALTER TABLE ONLY public.systems
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 5zZI8tdcpmwN295scKtjNL46mrMrv6nmvysaoH97IEx8342EYLKN74VKzGfaQfb
+\unrestrict 4agHSMZwub7ODa4jzUT7ZRIbvJjHDleZ0gVVv7Hau4eAn1cdMP7EAnRnkc30Zj0
 

@@ -20,11 +20,11 @@ INSERT INTO organizations (name, country) VALUES
 
 INSERT INTO licenses (name, is_open_source) VALUES
 ('Proprietary',FALSE),('Research prototype',FALSE),('Code not released',FALSE),('LDC License',FALSE),
-('Apache-2.0',TRUE),('MIT',TRUE),('MPL-2.0',TRUE),('BSD-style',TRUE),('CC-BY-4.0',TRUE),('CC0-1.0',TRUE),
+('Apache-2.0',TRUE),('MIT',TRUE),('MPL-2.0',TRUE),('BSD-style',TRUE),('MIT-style (Festival)',TRUE),('CC-BY-4.0',TRUE),('CC0-1.0',TRUE),
 ('Public Domain',TRUE),('Mixed (multiple sources)',FALSE),('Custom (Golos)',FALSE),('Custom (Libri-Light)',FALSE);
 
 INSERT INTO languages (code, name) VALUES
-('en','Английский'),('ru','Русский'),('zh','Китайский'),('ja','Японский'),('multi','Многоязычный');
+('en','Английский'),('ru','Русский'),('zh','Китайский'),('multi','Многоязычный');
 
 INSERT INTO tasks (name, direction, description) VALUES
 ('Распознавание цифр и команд','ASR','Изолированные слова из малого набора'),
@@ -32,6 +32,7 @@ INSERT INTO tasks (name, direction, description) VALUES
 ('Диктовка','ASR','Ввод текста голосом на персональном компьютере'),
 ('Голосовой ассистент','ASR','Диалоговое управление сервисами голосом'),
 ('Перевод речи','ASR','Перевод речи на другой язык в текстовом виде'),
+('Синтез речи с ручным управлением','TTS','Звуками управляет оператор, текста на входе нет'),
 ('Синтез речи по тексту','TTS','Преобразование текста в звучащую речь'),
 ('Верификация диктора','Audio','Проверка личности по голосу'),
 ('Генерация волновой формы','TTS','Вокодер: восстановление сигнала по признакам');
@@ -45,12 +46,12 @@ SELECT v.name, pg_temp.ref('organizations','organization_id',v.org), v.yr, v.des
     pg_temp.ref('licenses','license_id',v.lic), v.open, v.acc, v.paper, v.gh, v.hf, v.params::bigint, v.dl::bigint
 FROM (VALUES
 ('Voder','Bell Labs',1939,'Первый электронный синтезатор речи; звуками управлял оператор с клавиатуры и педалей','https://en.wikipedia.org/wiki/Voder','Research prototype','открытый',NULL,NULL,NULL,NULL,NULL,NULL),
-('Audrey','Bell Labs',1952,'Аналоговый распознаватель цифр от 0 до 9, настраиваемый на конкретного диктора','https://en.wikipedia.org/wiki/Speech_recognition#History','Research prototype','закрытый','высокая на цифрах своего диктора',NULL,NULL,NULL,NULL,NULL),
+('Audrey','Bell Labs',1952,'Аналоговый распознаватель цифр от 0 до 9, настраиваемый на конкретного диктора','https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf','Research prototype','закрытый','высокая на цифрах своего диктора',NULL,NULL,NULL,NULL,NULL),
 ('IBM Shoebox','IBM',1961,'Распознавал 16 слов: цифры и арифметические команды','https://en.wikipedia.org/wiki/IBM_Shoebox','Research prototype','закрытый',NULL,NULL,NULL,NULL,NULL,NULL),
 ('Harpy','Carnegie Mellon University',1976,'Система программы DARPA SUR: слитная речь, словарь 1011 слов, поиск по графу','https://en.wikipedia.org/wiki/Speech_recognition#History','Research prototype','закрытый',NULL,NULL,NULL,NULL,NULL,NULL),
 ('DECtalk','Digital Equipment Corporation',1984,'Коммерческий формантный синтезатор на основе работ Д. Клатта','https://en.wikipedia.org/wiki/DECtalk','Proprietary','открытый','разборчивая, но роботизированная речь',NULL,NULL,NULL,NULL,NULL),
 ('CMU Sphinx','Carnegie Mellon University',1988,'Дикторонезависимое распознавание слитной речи на HMM','https://en.wikipedia.org/wiki/CMU_Sphinx','BSD-style','открытый',NULL,NULL,'https://github.com/cmusphinx',NULL,NULL,NULL),
-('Festival','University of Edinburgh',1996,'Открытый фреймворк синтеза речи, конкатенативный подход','https://en.wikipedia.org/wiki/Festival_Speech_Synthesis_System','BSD-style','открытый',NULL,NULL,'https://github.com/festvox/festival',NULL,NULL,NULL),
+('Festival','University of Edinburgh',1996,'Открытый фреймворк синтеза речи, конкатенативный подход','https://en.wikipedia.org/wiki/Festival_Speech_Synthesis_System','MIT-style (Festival)','открытый',NULL,NULL,'https://github.com/festvox/festival',NULL,NULL,NULL),
 ('Dragon NaturallySpeaking','Dragon Systems',1997,'Первый массовый продукт слитной диктовки для ПК','https://en.wikipedia.org/wiki/Dragon_NaturallySpeaking','Proprietary','открытый','растёт после адаптации к диктору',NULL,NULL,NULL,NULL,NULL),
 ('Kaldi','Kaldi Project (Povey et al.)',2011,'Инструментарий ASR: GMM-HMM и DNN-HMM, декодирование на WFST','https://kaldi-asr.org/doc/about.html','Apache-2.0','открытый','WER около 4 % на чистой читаемой речи',NULL,'https://github.com/kaldi-asr/kaldi',NULL,NULL,NULL),
 ('Deep Speech (Baidu)','Baidu Research',2014,'End-to-end ASR: рекуррентная сеть с CTC поверх спектрограмм','https://arxiv.org/abs/1412.5567','Code not released','открытый','WER 16 % на телефонных разговорах','https://arxiv.org/abs/1412.5567',NULL,NULL,NULL,NULL),
@@ -60,7 +61,7 @@ FROM (VALUES
 ('Tacotron 2','Google',2017,'Seq2seq с вниманием: текст в мел-спектрограмму, затем вокодер WaveNet','https://arxiv.org/abs/1712.05884','Code not released','открытый','MOS около 4.5','https://arxiv.org/abs/1712.05884',NULL,NULL,NULL,NULL),
 ('ESPnet','ESPnet Project',2018,'Открытый end-to-end инструментарий ASR и TTS','https://arxiv.org/abs/1804.00015','Apache-2.0','открытый','WER около 2 % на чистой читаемой речи','https://arxiv.org/abs/1804.00015','https://github.com/espnet/espnet',NULL,NULL,NULL),
 ('Vosk','Alpha Cephei',2019,'Офлайн-распознавание на базе Kaldi, в том числе для русского языка','https://alphacephei.com/vosk/models','Apache-2.0','открытый','WER от 4 до 36 % в зависимости от условий (русская модель)',NULL,'https://github.com/alphacep/vosk-api',NULL,NULL,NULL),
-('wav2vec 2.0','Meta AI',2020,'Самообучение на неразмеченном звуке с последующим дообучением на CTC','https://arxiv.org/abs/2006.11477','Apache-2.0','открытый','WER около 2 % на чистой читаемой речи','https://arxiv.org/abs/2006.11477','https://github.com/facebookresearch/fairseq','https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self',NULL,244504),
+('wav2vec 2.0','Meta AI',2020,'Самообучение на неразмеченном звуке с последующим дообучением на CTC','https://arxiv.org/abs/2006.11477','Apache-2.0','открытый','WER около 2 % на чистой читаемой речи','https://arxiv.org/abs/2006.11477','https://github.com/facebookresearch/fairseq','https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self',317380000,244504),
 ('Conformer','Google',2020,'Энкодер, объединяющий свёртки и самовнимание','https://arxiv.org/abs/2005.08100','Code not released','открытый','WER около 2 % на чистой читаемой речи','https://arxiv.org/abs/2005.08100',NULL,NULL,NULL,NULL),
 ('FastSpeech 2','Microsoft Research Asia и Zhejiang University',2020,'Неавторегрессионный параллельный синтез мел-спектрограмм','https://arxiv.org/abs/2006.04558','Code not released','открытый','MOS около 3.8 на LJ Speech','https://arxiv.org/abs/2006.04558',NULL,NULL,NULL,NULL),
 ('VITS','Kakao Enterprise и KAIST',2021,'Сквозной синтез из текста в волновую форму: VAE, потоки и GAN','https://arxiv.org/abs/2106.06103','MIT','открытый','MOS около 4.4 на LJ Speech','https://arxiv.org/abs/2106.06103','https://github.com/jaywalnut310/vits','https://huggingface.co/kakao-enterprise/vits-ljs',36311472,677),
@@ -72,9 +73,9 @@ FROM (VALUES
 CREATE TEMP TABLE p(sys text, langs text, tasks text, vocab text, dep text, speech text, feats text, classic text, modern text) ON COMMIT DROP;
 INSERT INTO p VALUES
 -- первая задача и первый признак в списке считаются основными
-('Voder','en','Синтез речи по тексту','неограниченный',NULL,NULL,NULL,'Формантный синтез',NULL),
+('Voder','en','Синтез речи с ручным управлением','неограниченный',NULL,NULL,NULL,'Формантный синтез',NULL),
 ('Audrey','en','Распознавание цифр и команд','малый','зависимая','дискретная','Анализ формант',NULL,NULL),
-('IBM Shoebox','en','Распознавание цифр и команд','малый','зависимая','дискретная','Анализ формант',NULL,NULL),
+('IBM Shoebox','en','Распознавание цифр и команд','малый',NULL,'дискретная','Полосовые фильтры',NULL,NULL),
 ('Harpy','en','Транскрибация слитной речи','большой','адаптивная','непрерывная','LPC','Лучевой поиск',NULL),
 ('DECtalk','en','Синтез речи по тексту','неограниченный',NULL,NULL,NULL,'Формантный синтез',NULL),
 ('CMU Sphinx','en','Транскрибация слитной речи','средний,большой','независимая','непрерывная','LPC,MFCC','HMM,Алгоритм Витерби,N-граммы',NULL),
@@ -112,6 +113,7 @@ INSERT INTO feature_extraction_methods (name, principle, advantages, disadvantag
 ('MFCC','Мел-фильтробанк, логарифм и дискретное косинусное преобразование','Компактны и слабо коррелированы, удобны для GMM','Чувствительны к шуму, теряют часть информации','O(N log N + M·K) на кадр'),
 ('LPC','Линейное предсказание: огибающая спектра как all-pole фильтр','Компактная модель речевого тракта','Плохо описывает носовые и шумные звуки','O(N·p + p²) на кадр'),
 ('Анализ формант','Отслеживание резонансных частот аналоговыми фильтрами','Физически интерпретируем','Ненадёжен для согласных и разных дикторов','O(N) на кадр'),
+('Полосовые фильтры','Сравнение энергии сигнала в нескольких частотных полосах','Реализуется простой аналоговой схемой','Очень грубое описание спектра','O(N) на полосу'),
 ('Wavelet','Разложение по масштабируемым локализованным функциям','Разное разрешение на разных частотах; хорош для взрывных звуков','Выбор базиса; мало распространён в ASR','O(N) для дискретного преобразования'),
 ('Сырой сигнал','Свёрточные слои выучивают признаки прямо из отсчётов','Нет ручного конструирования признаков','Требует много данных и вычислений','Зависит от размера сети');
 
@@ -132,7 +134,9 @@ INSERT INTO structural_units (name, context_dependent, description) VALUES
 ('дифон',TRUE,'Участок от середины одной фонемы до середины следующей'),
 ('слово',FALSE,'Целое слово как единица распознавания'),
 ('графема',FALSE,'Буква или знак письменности'),
-('сенон',TRUE,'Связанное состояние контекстно-зависимой HMM');
+('сенон',TRUE,'Связанное состояние контекстно-зависимой HMM'),
+('подслово (BPE)',FALSE,'Часто встречающийся фрагмент слова из обученного словаря'),
+('отсчёт сигнала',FALSE,'Отдельное значение звуковой волны');
 
 INSERT INTO algorithm_structural_units
 SELECT pg_temp.ref('classical_algorithms','algorithm_id',a), pg_temp.ref('structural_units','unit_id',u)
@@ -151,6 +155,12 @@ INSERT INTO modern_algorithms (name, architecture, is_end_to_end, implementation
 ('Self-supervised pretraining','Предобучение на неразмеченном звуке',TRUE,5,'Десятки тысяч часов без разметки и мало разметки','https://arxiv.org/abs/2006.11477'),
 ('Причинные расширенные свёртки','Авторегрессионная свёрточная сеть (WaveNet)',FALSE,4,'Десятки часов записи диктора','https://arxiv.org/abs/1609.03499'),
 ('VAE + Flow + GAN','Вариационный вывод, нормализующие потоки, состязательное обучение',TRUE,5,'Десятки часов пар «текст — аудио»','https://arxiv.org/abs/2106.06103');
+
+INSERT INTO modern_algorithm_structural_units
+SELECT pg_temp.ref('modern_algorithms','algorithm_id',a), pg_temp.ref('structural_units','unit_id',u)
+FROM (VALUES ('DNN-HMM (TDNN)','сенон'),('CTC','графема'),('CTC','фонема'),('CTC','подслово (BPE)'),
+('RNN-T','графема'),('RNN-T','подслово (BPE)'),('Attention Encoder-Decoder','графема'),('Attention Encoder-Decoder','подслово (BPE)'),
+('Причинные расширенные свёртки','отсчёт сигнала')) v(a,u);
 
 INSERT INTO system_languages SELECT pg_temp.sys(sys), pg_temp.ref('languages','language_id',x) FROM p, unnest(string_to_array(langs,',')) x;
 INSERT INTO system_tasks SELECT pg_temp.sys(sys), pg_temp.ref('tasks','task_id',x), n=1 FROM p, unnest(string_to_array(tasks,',')) WITH ORDINALITY t(x,n);
@@ -175,7 +185,7 @@ INSERT INTO researchers (first_name, last_name, country, birth_date, death_date,
 ('James K.','Baker','США',NULL,NULL,'Применил HMM в ASR, сооснователь Dragon Systems'),
 ('Janet M.','Baker','США',NULL,NULL,'Сооснователь Dragon Systems'),
 ('Paul','Mermelstein',NULL,NULL,NULL,'Соавтор работы о мел-кепстральных признаках'),
-('Lawrence','Rabiner','США','1943-12-28',NULL,'Автор классического обзора HMM для распознавания речи'),
+('Lawrence','Rabiner','США','1943-09-28',NULL,'Автор классического обзора HMM для распознавания речи'),
 ('Dennis H.','Klatt','США','1938-03-31','1988-12-30','Формантный синтез, основа DECtalk'),
 ('Kai-Fu','Lee','Тайвань / США','1961-12-03',NULL,'Создал систему Sphinx в CMU'),
 ('Alan W.','Black',NULL,NULL,NULL,'Один из авторов Festival'),
@@ -215,7 +225,7 @@ INSERT INTO historical_events (name, event_date, date_precision, description, so
 ('Демонстрация Voder на Всемирной выставке','1939-01-01','year','Первый публичный показ электронного синтеза речи','https://en.wikipedia.org/wiki/Voder'),
 ('Создание распознавателя цифр Audrey','1952-01-01','year','Первая известная система распознавания произнесённых цифр','https://en.wikipedia.org/wiki/Speech_recognition#History'),
 ('Показ IBM Shoebox на выставке в Сиэтле','1962-01-01','year','Публичная демонстрация машины, понимающей 16 слов','https://en.wikipedia.org/wiki/IBM_Shoebox'),
-('Динамическое программирование для распознавания слов','1968-01-01','year','Работа Т. К. Винцюка о выравнивании речи по времени','https://en.wikipedia.org/wiki/Dynamic_time_warping'),
+('Динамическое программирование для распознавания слов','1968-01-01','year','Работа Т. К. Винцюка о выравнивании речи по времени','https://doi.org/10.1007/BF01074755'),
 ('Старт программы DARPA Speech Understanding Research','1971-01-01','year','Пятилетняя программа распознавания слитной речи, итогом стала в том числе Harpy','https://en.wikipedia.org/wiki/Speech_recognition#History'),
 ('Первая конференция ICASSP','1976-01-01','year','Главная конференция IEEE по обработке сигналов и речи','https://en.wikipedia.org/wiki/International_Conference_on_Acoustics,_Speech,_and_Signal_Processing'),
 ('Распознаватель цифр NEC','1963-01-01','year','Аппаратный распознаватель цифр К. Нагаты и коллег','https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf'),
@@ -246,7 +256,7 @@ INSERT INTO system_events
 SELECT pg_temp.sys(s), pg_temp.ref('historical_events','event_id',e) FROM (VALUES
 ('Voder','Демонстрация Voder на Всемирной выставке'),('Audrey','Создание распознавателя цифр Audrey'),
 ('IBM Shoebox','Показ IBM Shoebox на выставке в Сиэтле'),('Harpy','Старт программы DARPA Speech Understanding Research'),
-('CMU Sphinx','Туториал Рабинера по HMM'),('Dragon NaturallySpeaking','Выход Dragon NaturallySpeaking'),
+('Dragon NaturallySpeaking','Выход Dragon NaturallySpeaking'),
 ('Kaldi','Переход на DNN-HMM'),('Deep Speech (Baidu)','Публикация CTC'),('DeepSpeech (Mozilla)','Публикация CTC'),
 ('WaveNet','Публикация WaveNet'),('Tacotron 2','Публикация WaveNet'),('Conformer','Публикация Transformer'),
 ('FastSpeech 2','Публикация Transformer'),('Whisper','Публикация Transformer'),('wav2vec 2.0','Публикация wav2vec 2.0'),
@@ -283,7 +293,7 @@ INSERT INTO metrics (name, description, lower_is_better, unit) VALUES
 ('MOS','Средняя субъективная оценка качества речи по шкале 1–5',FALSE,'балл'),
 ('PER','Доля ошибок по фонемам',TRUE,'%'),
 ('EER','Равная вероятность ложного допуска и отказа',TRUE,'%'),
-('F1','Гармоническое среднее точности и полноты',FALSE,'доля'),
+('F1','Гармоническое среднее точности и полноты',FALSE,'%'),
 ('RTF','Время обработки к длительности звука',TRUE,'отн.');
 
 INSERT INTO benchmarks (name, task_id, language_id, dataset_id, audio_hours, year, url, description)
@@ -295,7 +305,7 @@ SELECT n, pg_temp.ref('tasks','task_id',t), pg_temp.ref('languages','language_id
 ('LJ Speech (MOS)','Синтез речи по тексту','en','LJ Speech',NULL,2017,'https://keithito.com/LJ-Speech-Dataset/','Субъективная оценка; протоколы разных статей различаются'),
 ('Google NA English (MOS)','Синтез речи по тексту','en','Google North American English TTS',NULL,2016,NULL,'Закрытый внутренний тест Google'),
 ('SUPERB','Транскрибация слитной речи','en',NULL,NULL,2021,'https://superbbenchmark.github.io/','Набор задач для самообучаемых представлений'),
-('VoxCeleb','Верификация диктора','en',NULL,NULL,2017,'https://www.robots.ox.ac.uk/~vgg/data/voxceleb/','Речь знаменитостей из видео; справочная запись, результатов в базе нет')
+('VoxCeleb','Верификация диктора','en',NULL,NULL,2017,'https://www.robots.ox.ac.uk/~vgg/data/voxceleb/','Речь знаменитостей из видео; проверка личности по голосу')
 ) v(n,t,l,d,h,y,url,descr);
 
 INSERT INTO benchmark_results (system_id, benchmark_id, metric_id, value, test_date, report_url, model_variant, conditions)
@@ -316,6 +326,9 @@ SELECT pg_temp.sys(s), pg_temp.ref('benchmarks','benchmark_id',b), pg_temp.ref('
 ('WaveNet','Google NA English (MOS)','MOS',4.21,'2016-09-01','https://arxiv.org/abs/1609.03499','WaveNet (L+F)','условие по лингвистическим признакам и F0'),
 ('Tacotron 2','Google NA English (MOS)','MOS',4.53,'2017-12-01','https://arxiv.org/abs/1712.05884','Tacotron 2 + WaveNet','естественная речь: 4.58'),
 ('FastSpeech 2','LJ Speech (MOS)','MOS',3.83,'2020-06-01','https://arxiv.org/abs/2006.04558','Mel + Parallel WaveGAN','естественная речь: 4.30'),
-('VITS','LJ Speech (MOS)','MOS',4.43,'2021-06-01','https://arxiv.org/abs/2106.06103','VITS','естественная речь: 4.46')
+('VITS','LJ Speech (MOS)','MOS',4.43,'2021-06-01','https://arxiv.org/abs/2106.06103','VITS','естественная речь: 4.46'),
+('wav2vec 2.0','SUPERB','PER',4.75,'2021-05-01','https://arxiv.org/abs/2105.01051','Large LV-60k','распознавание фонем, замороженный энкодер'),
+('wav2vec 2.0','SUPERB','F1',87.11,'2021-05-01','https://arxiv.org/abs/2105.01051','Large LV-60k','извлечение слотов, замороженный энкодер'),
+('wav2vec 2.0','VoxCeleb','EER',5.65,'2021-05-01','https://arxiv.org/abs/2105.01051','Large LV-60k','верификация диктора, замороженный энкодер')
 ) v(s,b,m,val,dt,url,var,cond);
 COMMIT;

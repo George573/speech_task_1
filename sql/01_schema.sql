@@ -201,6 +201,12 @@ CREATE TABLE system_modern_algorithms (
     PRIMARY KEY (system_id, algorithm_id)
 );
 
+CREATE TABLE modern_algorithm_structural_units (
+    algorithm_id INTEGER NOT NULL REFERENCES modern_algorithms ON DELETE CASCADE,
+    unit_id      INTEGER NOT NULL REFERENCES structural_units,
+    PRIMARY KEY (algorithm_id, unit_id)
+);
+
 CREATE TABLE datasets (
     dataset_id           SERIAL PRIMARY KEY,
     name                 VARCHAR(150) NOT NULL UNIQUE,
@@ -255,3 +261,6 @@ CREATE TABLE benchmark_results (
 
 CREATE INDEX ON benchmark_results (benchmark_id, metric_id, value);
 CREATE INDEX ON systems (first_release_year);
+-- у системы не больше одной основной задачи и одного основного признака
+CREATE UNIQUE INDEX ON system_tasks (system_id) WHERE is_primary;
+CREATE UNIQUE INDEX ON system_feature_extraction (system_id) WHERE is_primary;

@@ -60,6 +60,8 @@ metrics|name|character varying
 metrics|description|text
 metrics|lower_is_better|boolean
 metrics|unit|character varying
+modern_algorithm_structural_units|algorithm_id|integer
+modern_algorithm_structural_units|unit_id|integer
 modern_algorithms|algorithm_id|integer
 modern_algorithms|name|character varying
 modern_algorithms|architecture|text

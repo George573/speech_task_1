@@ -47,6 +47,7 @@ GROUP BY p.researcher_id
 ORDER BY MIN(s.first_release_year), researcher;
 
 -- 4. Смена парадигм: системы по эпохам, признакам и дикторозависимости
+--    (без Voder, DECtalk и Алисы: признаки не применяются или не опубликованы)
 SELECT CASE WHEN s.first_release_year < 1990 THEN '1. до 1990'
             WHEN s.first_release_year < 2012 THEN '2. 1990–2011 (статистическая)'
             ELSE '3. с 2012 (нейросетевая)' END AS era,

@@ -12,7 +12,7 @@ researcher_id,first_name,last_name,country,birth_date,death_date,biography
 11,James K.,Baker,США,,,"Применил HMM в ASR, сооснователь Dragon Systems"
 12,Janet M.,Baker,США,,,Сооснователь Dragon Systems
 13,Paul,Mermelstein,,,,Соавтор работы о мел-кепстральных признаках
-14,Lawrence,Rabiner,США,1943-12-28,,Автор классического обзора HMM для распознавания речи
+14,Lawrence,Rabiner,США,1943-09-28,,Автор классического обзора HMM для распознавания речи
 15,Dennis H.,Klatt,США,1938-03-31,1988-12-30,"Формантный синтез, основа DECtalk"
 16,Kai-Fu,Lee,Тайвань / США,1961-12-03,,Создал систему Sphinx в CMU
 17,Alan W.,Black,,,,Один из авторов Festival

@@ -2,7 +2,7 @@ event_id,name,event_date,date_precision,description,source_url
 1,Демонстрация Voder на Всемирной выставке,1939-01-01,year,Первый публичный показ электронного синтеза речи,https://en.wikipedia.org/wiki/Voder
 2,Создание распознавателя цифр Audrey,1952-01-01,year,Первая известная система распознавания произнесённых цифр,https://en.wikipedia.org/wiki/Speech_recognition#History
 3,Показ IBM Shoebox на выставке в Сиэтле,1962-01-01,year,"Публичная демонстрация машины, понимающей 16 слов",https://en.wikipedia.org/wiki/IBM_Shoebox
-4,Динамическое программирование для распознавания слов,1968-01-01,year,Работа Т. К. Винцюка о выравнивании речи по времени,https://en.wikipedia.org/wiki/Dynamic_time_warping
+4,Динамическое программирование для распознавания слов,1968-01-01,year,Работа Т. К. Винцюка о выравнивании речи по времени,https://doi.org/10.1007/BF01074755
 5,Старт программы DARPA Speech Understanding Research,1971-01-01,year,"Пятилетняя программа распознавания слитной речи, итогом стала в том числе Harpy",https://en.wikipedia.org/wiki/Speech_recognition#History
 6,Первая конференция ICASSP,1976-01-01,year,Главная конференция IEEE по обработке сигналов и речи,"https://en.wikipedia.org/wiki/International_Conference_on_Acoustics,_Speech,_and_Signal_Processing"
 7,Распознаватель цифр NEC,1963-01-01,year,Аппаратный распознаватель цифр К. Нагаты и коллег,https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf

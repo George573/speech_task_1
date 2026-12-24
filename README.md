@@ -4,6 +4,8 @@
 База PostgreSQL-справочник: системы ASR/TTS с 1939 по 2025 год, исследователи и события,
 признаки сигнала, классические и современные алгоритмы, датасеты и результаты на бенчмарках.
 
+### 📊 [Сырые данные в Google Таблице](https://docs.google.com/spreadsheets/d/1ythsiHlilvwEIHTSWO_eJk0ZUj6vLLvdoCKOIWFsACE/edit)
+
 **Команда:** Гарбалы Георгий Николаевич, Тюнин Никита Александрович.
 
 ## Что сдаётся
@@ -14,7 +16,7 @@
 | ER-диаграмма | [erd/erd.pdf](erd/erd.pdf), [erd/erd.png](erd/erd.png) |
 | Презентация, 7 слайдов | [presentation/presentation.pptx](presentation/presentation.pptx), [PDF](presentation/presentation.pdf) |
 | Сложные запросы | [sql/03_queries.sql](sql/03_queries.sql), [результаты](docs/query_results.txt) |
-| Сырые данные | [data/](data/), по CSV на таблицу |
+| Сырые данные | [Google Таблица](https://docs.google.com/spreadsheets/d/1ythsiHlilvwEIHTSWO_eJk0ZUj6vLLvdoCKOIWFsACE/edit), [Excel](data/speech_ontology_raw_data.xlsx), [CSV](data/) |
 
 ![ER-диаграмма](erd/erd.png)
 
@@ -30,7 +32,7 @@ docker compose exec -T db psql -U postgres -d speech < sql/03_queries.sql
 
 ## Структура
 
-31 таблица. В центре `systems`, вокруг пять модулей задания:
+32 таблицы. В центре `systems`, вокруг пять модулей задания:
 
 1. системы, назначение, словарь, исследователи и события;
 2. дикторозависимость и тип речи;
@@ -58,5 +60,6 @@ docker compose exec -T db psql -U postgres -d speech < sql/03_queries.sql
 ./scripts/build.sh                          # база, запросы, CSV, дамп, проверка восстановления (Docker)
 python3 scripts/erd.py                      # ER-диаграмма (Graphviz)
 pip install -r scripts/requirements.txt
+python3 scripts/make_xlsx.py                # Excel с сырыми данными
 python3 scripts/make_presentation.py        # график и презентация
 ```

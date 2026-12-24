@@ -16,3 +16,6 @@ result_id,system_id,benchmark_id,metric_id,value,test_date,report_url,model_vari
 15,14,5,3,4.530,2017-12-01,https://arxiv.org/abs/1712.05884,Tacotron 2 + WaveNet,естественная речь: 4.58
 16,19,4,3,3.830,2020-06-01,https://arxiv.org/abs/2006.04558,Mel + Parallel WaveGAN,естественная речь: 4.30
 17,20,4,3,4.430,2021-06-01,https://arxiv.org/abs/2106.06103,VITS,естественная речь: 4.46
+18,17,6,4,4.750,2021-05-01,https://arxiv.org/abs/2105.01051,Large LV-60k,"распознавание фонем, замороженный энкодер"
+19,17,6,6,87.110,2021-05-01,https://arxiv.org/abs/2105.01051,Large LV-60k,"извлечение слотов, замороженный энкодер"
+20,17,7,5,5.650,2021-05-01,https://arxiv.org/abs/2105.01051,Large LV-60k,"верификация диктора, замороженный энкодер"

@@ -62,6 +62,10 @@ system_modern_algorithms|algorithm_id|f|modern_algorithms
 system_modern_algorithms|system_id|f|systems
 system_modern_algorithms|algorithm_id|p|-
 system_modern_algorithms|system_id|p|-
+modern_algorithm_structural_units|algorithm_id|f|modern_algorithms
+modern_algorithm_structural_units|unit_id|f|structural_units
+modern_algorithm_structural_units|algorithm_id|p|-
+modern_algorithm_structural_units|unit_id|p|-
 datasets|language_id|f|languages
 datasets|license_id|f|licenses
 datasets|dataset_id|p|-

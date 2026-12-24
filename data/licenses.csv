@@ -7,9 +7,10 @@ license_id,name,is_open_source
 6,MIT,t
 7,MPL-2.0,t
 8,BSD-style,t
-9,CC-BY-4.0,t
-10,CC0-1.0,t
-11,Public Domain,t
-12,Mixed (multiple sources),f
-13,Custom (Golos),f
-14,Custom (Libri-Light),f
+9,MIT-style (Festival),t
+10,CC-BY-4.0,t
+11,CC0-1.0,t
+12,Public Domain,t
+13,Mixed (multiple sources),f
+14,Custom (Golos),f
+15,Custom (Libri-Light),f

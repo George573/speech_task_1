@@ -10,6 +10,7 @@ from pptx.util import Inches, Pt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLUE = RGBColor(0x1F, 0x4E, 0x79)
+SHEET = (ROOT / 'docs' / 'google_sheet_url.txt').read_text().strip()
 REPO = 'https://github.com/George573/speech_task_1'
 
 def table(name):
@@ -88,7 +89,7 @@ grid(s, 1.3, [['Участник', 'Модули задания', 'Общие р
      [2.3, 6.8, 3.2], size=15)
 text(s, .5, 3.3, 12.3, 3.5, [
      '1. Разбор задания: объединили схему из раздела 3 и из «Плана выполнения».',
-     '2. Проектирование: 31 таблица, все «многие-ко-многим» — через таблицы-связки.',
+     '2. Проектирование: 32 таблицы, все «многие-ко-многим» — через таблицы-связки.',
      '3. Наполнение: статьи arXiv, репозитории, карточки Hugging Face; метрики — со ссылкой на отчёт.',
      '4. Проверка: сборка с нуля в PostgreSQL 17, дамп и восстановление из него.',
      'Неизвестные значения оставлены пустыми (NULL).'], size=18)
@@ -114,8 +115,8 @@ text(s, .5, 4.2, 12.3, 2.5, [f'{len(systems)} системы (1939–2025), {len
      'Полная диаграмма: erd/erd.pdf в репозитории.'], size=18)
 
 s = slide('Запрос 1: Transformer и WER < 5 % на LibriSpeech')
-text(s, .5, 1.15, 7.2, 5.8, queries[0].split('\n')[1:], size=13, font='DejaVu Sans Mono')
-text(s, .5, 5.0, 12.3, 2, results[0].split('\n'), size=13, font='DejaVu Sans Mono')
+text(s, .5, 1.15, 7.2, 5.8, queries[0].split('\n')[1:], size=13, font='Courier New')
+text(s, .5, 5.0, 12.3, 2, results[0].split('\n'), size=13, font='Courier New')
 text(s, 8.2, 1.3, 4.6, 3, ['Соединяет 7 таблиц и отвечает на пример из задания.',
      'Условие на архитектуру включает Conformer — вариант Transformer.'], size=16)
 
@@ -124,7 +125,7 @@ s.shapes.add_picture(str(ROOT / 'charts' / 'wer_by_year.png'), Inches(.5), Inche
 text(s, 9.9, 1.3, 3.1, 4, ['MIN(wer) OVER (ORDER BY year) даёт лучший WER среди систем, выпущенных не позже этого года.',
      'Год — это релиз системы; сам замер мог быть сделан позже.',
      'Условия измерения различаются (языковая модель, декодирование), сравнение приближённое.'], size=15)
-text(s, .5, 5.6, 12, 1.8, queries[1].split('\n')[-2:], size=12, font='DejaVu Sans Mono')
+text(s, .5, 5.6, 12, 1.8, queries[1].split('\n')[-2:], size=12, font='Courier New')
 
 s = slide('Запросы 3–5 и выводы')
 grid(s, 1.2, [['Запрос', 'Что показывает', 'Приёмы'],
@@ -139,7 +140,7 @@ text(s, .5, 3.0, 12.3, 4.2, [
      '• MOS из разных статей напрямую не сравним: тесты и слушатели разные.',
      '',
      'Сырые данные (CSV), SQL, дамп и тексты всех запросов:',
-     REPO], size=18)
+     REPO, 'Google Таблица: ' + SHEET], size=18)
 
 prs.save(ROOT / 'presentation' / 'presentation.pptx')
 print(len(prs.slides), 'slides')

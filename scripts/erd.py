@@ -8,7 +8,7 @@ MODULES = {  # цвет заголовка: модуль задания
                'system_vocabulary_types researchers historical_events system_researchers event_researchers system_events',
     '#7b3f99': 'speaker_dependency_types system_speaker_dependency speech_types system_speech_types',
     '#2e7d32': 'feature_extraction_methods system_feature_extraction',
-    '#a85400': 'classical_algorithms structural_units system_classical_algorithms algorithm_structural_units',
+    '#a85400': 'classical_algorithms structural_units system_classical_algorithms algorithm_structural_units modern_algorithm_structural_units',
     '#b0243a': 'modern_algorithms system_modern_algorithms datasets system_training_datasets benchmarks metrics benchmark_results',
 }
 color = {t: c for c, ts in MODULES.items() for t in ts.split()}
@@ -30,7 +30,7 @@ COLUMNS = ['event_researchers',
            'organizations systems licenses system_languages languages',
            'system_feature_extraction system_classical_algorithms system_modern_algorithms system_training_datasets benchmark_results',
            'feature_extraction_methods classical_algorithms modern_algorithms datasets benchmarks metrics',
-           'structural_units algorithm_structural_units']
+           'algorithm_structural_units structural_units modern_algorithm_structural_units']
 HEIGHT, STEP, ROW = 1240, 300, 20
 pos = {}
 for i, names in enumerate(COLUMNS):
